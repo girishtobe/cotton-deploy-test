@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tally: split a bill</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#1b1917;background:#fcf9ef}h1{font-weight:600}label{display:block;margin:14px 0 4px}input{font:inherit;padding:8px 10px;width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}button{font:inherit;margin-top:16px;padding:10px 16px;border:0;border-radius:999px;background:#6a4bc4;color:#fff;cursor:pointer}#out{margin-top:20px;font-size:20px}nav a{margin-right:12px}</style></head>
+<body><nav><a href="./">Split a bill</a><a href="about.html">About</a><a href="history.html">History</a></nav>
+<h1>Split a bill</h1><p>A made-up test app for Cotton's deploy check. Nothing real.</p>
+<label for="total">Bill total</label><input id="total" type="number" value="90">
+<label for="people">People</label><input id="people" type="number" value="3">
+<label for="tip">Tip %</label><input id="tip" type="number" value="10">
+<button id="go" type="button">Split it</button><div id="out" role="status"></div>
+<script>
+document.getElementById("go").onclick = () => {
+  const total = Number(document.getElementById("total").value), people = Number(document.getElementById("people").value), tip = Number(document.getElementById("tip").value);
+  // the planted bug: the tip is added per person instead of shared, so each person pays too much
+  const each = total / people + total * tip / 100;
+  document.getElementById("out").textContent = `Each person pays ${each.toFixed(2)}`;
+};
+</script></body></html>
